@@ -20,3 +20,6 @@ void reset_blockworld();
 
 void irie(raith::Game& game);
 void reset_irie();
+
+void ninja_chess(raith::Game& game);
+void reset_ninja_chess();

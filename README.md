@@ -22,6 +22,7 @@ Click or touch a game, then **Back** to return to the launcher. Close the window
 | Frogger | Hold or tap the four direction buttons; guide five frogs home |
 | Pac-Man | Tap a direction to steer; collect pellets and avoid ghosts |
 | Space Invaders | LEFT/RIGHT and FIRE, or drag along the bottom of the field to move and fire |
+| Ninja Chess | Timo edition: tap a piece and a highlighted square. Play white against the computer or choose 2 players. Includes castling, en passant, four promotion choices, checkmate and draws. |
 | IRIE | Pure RASTA pixel surf: drag in the playfield or hold LEFT/RIGHT, catch green leaf tokens and dodge coconuts. Keep the combo alive; tap AGAIN after a wipeout. |
 | Blockworld (2026) | First-person voxel sandbox. Drag the view to look; LEFT/FWD/RIGHT/REV move; select a material at the top; MINE/PLACE edit the block under the crosshair. The world resets when reopened. |
 | PRISM (2026) | Tap tiles to rotate clockwise; connect every node to the amber source and align every link. HINT rotates one tile toward a solution; RESET retries; NEXT unlocks a new procedural sector. |
@@ -81,3 +82,7 @@ Blockworld is a new, original Minecraft-inspired sandbox, not a port of Minecraf
 ### IRIE — One pixel, one love
 
 IRIE uses the pinned upstream RASTA rasterizer (including Vincent's TISNATOS system bitmap font) on a write-through 200x120 logical pixel surface, scaled 4x into the same RAITH framebuffer. No vector text, KEHMRA drawing, external assets, or separate framebuffer in this game. The shared launcher and other games still use their existing graphics. Touch is supplied by the existing RAITH API. No audio API is exposed by this pinned game facade.
+
+### Ninja Chess — Timo edition
+
+Original ninja-themed chess using the same RAITH rectangle and text primitives on every target. Choose COMPUTER or 2 PLAYERS to start a new match. Computer plays black with a shallow material/position search, not a grandmaster engine. The game automatically declares threefold repetition and the fifty-move rule instead of requiring a player claim. No network, external assets or changes to the runtime. Doekie is an original stylized mascot inspired by the conversation.
