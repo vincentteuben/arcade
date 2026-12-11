@@ -13,7 +13,17 @@ pio run -e linux
 .pio/build/linux/program
 ```
 
-Click or touch **Hello World**, then **Back** to return to the launcher. Close the window to quit.
+Click or touch a game, then **Back** to return to the launcher. Close the window to quit.
+
+| Game | Controls |
+| --- | --- |
+| Hello World | Development reference |
+| Pong | Drag the left paddle or hold UP/DOWN; first to seven |
+| Frogger | Hold or tap the four direction buttons; guide five frogs home |
+| Pac-Man | Tap a direction to steer; collect pellets and avoid ghosts |
+| Space Invaders | LEFT/RIGHT and FIRE, or drag along the bottom of the field to move and fire |
+
+The games are deliberately small, original C++ toy implementations inspired by arcade classics, with simple graphics and rules. They advance per rendered frame. Each entry starts a fresh game. Game acceptance is manual; existing infrastructure smoke tests remain.
 The first build fetches the pinned RAITH revision and its dependencies automatically.
 
 ## Develop a game

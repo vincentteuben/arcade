@@ -18,10 +18,20 @@ constexpr Rect back{24,400,200,56};
 struct Entry {
     const char* title;
     void (*draw)(raith::Game&);
+    void (*reset)();
 };
-constexpr Entry games[] = {{"HELLO WORLD", hello_world}};
+constexpr Entry games[] = {
+    {"HELLO WORLD", hello_world, nullptr},
+    {"PONG", pong, reset_pong},
+    {"FROGGER", frogger, reset_frogger},
+    {"PAC-MAN", pacman, reset_pacman},
+    {"SPACE INVADERS", space_invaders, reset_space_invaders}
+};
 constexpr int game_count = sizeof(games)/sizeof(games[0]);
-Rect tile(int index) { return {100,194+index*90,600,76}; }
+Rect tile(int index) {
+    if(index==0) return {100,194,600,48};
+    return {100+((index-1)%2)*306,250+((index-1)/2)*60,294,52};
+}
 
 void centered(raith::Game& g, float baseline, const char* text, float size, Color color) {
     g.text((g.width()-g.text_width(text,size))/2,baseline,text,size,color);
@@ -53,7 +63,7 @@ void arcade::Launcher::frame(raith::Game& g) {
             if(back.contains(p.x,p.y)) selected_=-1;
         } else {
             for(int i=0;i<game_count;++i)
-                if(tile(i).contains(p.x,p.y)) { selected_=i; break; }
+                if(tile(i).contains(p.x,p.y)) { selected_=i; if(games[i].reset) games[i].reset(); break; }
         }
     }
     held_ = n!=0;

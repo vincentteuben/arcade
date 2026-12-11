@@ -2,3 +2,12 @@
 #include "raith_game.h"
 
 void hello_world(raith::Game& game);
+
+void pong(raith::Game& game);
+void frogger(raith::Game& game);
+void pacman(raith::Game& game);
+void space_invaders(raith::Game& game);
+void reset_pong();
+void reset_frogger();
+void reset_pacman();
+void reset_space_invaders();
