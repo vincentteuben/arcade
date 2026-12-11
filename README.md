@@ -25,6 +25,7 @@ Click or touch a game, then **Back** to return to the launcher. Close the window
 | Ninja Chess | Timo edition: tap a piece and a highlighted square. Play white against the computer or choose 2 players. Includes castling, en passant, four promotion choices, checkmate and draws. |
 | IRIE | Pure RASTA pixel surf: drag in the playfield or hold LEFT/RIGHT, catch green leaf tokens and dodge coconuts. Keep the combo alive; tap AGAIN after a wipeout. |
 | Blockworld (2026) | First-person voxel sandbox. Drag the view to look; LEFT/FWD/RIGHT/REV move; select a material at the top; MINE/PLACE edit the block under the crosshair. The world resets when reopened. |
+| KNOTS | Marielle edition: drag a colored rope pin to a vacant socket (or tap a pin then a socket). Untangle every rope, use HINT for a reversible step toward a solution, RESET to retry, NEXT for a new level. |
 | PRISM (2026) | Tap tiles to rotate clockwise; connect every node to the amber source and align every link. HINT rotates one tile toward a solution; RESET retries; NEXT unlocks a new procedural sector. |
 
 The games are original C++ toy implementations. The retro titles are inspired by arcade classics; PRISM is a modern, procedurally generated light-network puzzle with animated neon graphics. They advance per rendered frame. Each entry starts a fresh game. Game acceptance is manual; existing infrastructure smoke tests remain.
@@ -86,3 +87,7 @@ IRIE uses the pinned upstream RASTA rasterizer (including Vincent's TISNATOS sys
 ### Ninja Chess — Timo edition
 
 Original ninja-themed chess using the same RAITH rectangle and text primitives on every target. Choose COMPUTER or 2 PLAYERS to start a new match. Computer plays black with a shallow material/position search, not a grandmaster engine. The game automatically declares threefold repetition and the fifty-move rule instead of requiring a player claim. No network, external assets or changes to the runtime. Doekie is an original stylized mascot inspired by the conversation.
+
+### KNOTS — Marielle edition
+
+Original geometric rope puzzle inspired by a photo, not a port of an existing game. Deterministic solvable levels scramble disjoint pairs using legal moves; locked pins remain fixed. Crossing detection includes overlapping and touching segments. Warm wood-and-rope graphics use RAITH primitives only. No timer, purchases, ads, external assets or runtime changes.

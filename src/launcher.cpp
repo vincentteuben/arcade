@@ -29,12 +29,13 @@ constexpr Entry games[] = {
     {"PRISM", prism, reset_prism},
     {"BLOCKWORLD", blockworld, reset_blockworld},
     {"IRIE", irie, reset_irie},
-    {"NINJA CHESS", ninja_chess, reset_ninja_chess}
+    {"NINJA CHESS", ninja_chess, reset_ninja_chess},
+    {"KNOTS", knots, reset_knots}
 };
 constexpr int game_count = sizeof(games)/sizeof(games[0]);
 Rect tile(int index) {
     if(index==0) return {100,194,600,48};
-    if(index>=5) return {100+(index-5)*152,390,144,62};
+    if(index>=5) return {100+(index-5)*121,390,116,62};
     return {100+((index-1)%2)*306,250+((index-1)/2)*60,294,52};
 }
 
@@ -58,7 +59,7 @@ void menu(raith::Game& g) {
     g.rect(500,370,200,4,green);
     for(int i=5;i<game_count;++i) {
         const Rect p=tile(i);
-        const Color accent=i==5?0x9CFFF5FFu:i==6?0xA9EF83FFu:i==7?0xFFD800FFu:0xFF9B64FFu;
+        const Color accent=i==5?0x9CFFF5FFu:i==6?0xA9EF83FFu:i==7?0xFFD800FFu:i==8?0xFF9B64FFu:0xF5C78AFFu;
         g.rect(p.x,p.y,p.w,p.h,i==5?0x483A80FFu:0x476547FFu);
         for(int j=2;j<p.h-2;++j) {
             const unsigned k=unsigned(j*20/p.h);
@@ -69,7 +70,7 @@ void menu(raith::Game& g) {
         g.rect(p.x+2,p.y+2,3,p.h-4,accent);
         float size=26;while(size>12&&g.text_width(games[i].title,size)>p.w-24)size-=1;
         g.text(p.x+(p.w-g.text_width(games[i].title,size))/2,p.y+29,games[i].title,size,accent);
-        const char* sub=i==5?"LIGHT NETWORK":i==6?"VOXEL WORLD":i==7?"PIXEL SURF":"TIMO EDITION";
+        const char* sub=i==5?"LIGHT NETWORK":i==6?"VOXEL WORLD":i==7?"PIXEL SURF":i==8?"TIMO EDITION":"MARIELLE";
         g.text(p.x+(p.w-g.text_width(sub,13))/2,p.y+49,sub,13,0xE2E9FFFFu);
     }
 }

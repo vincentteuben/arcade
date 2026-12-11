@@ -23,3 +23,6 @@ void reset_irie();
 
 void ninja_chess(raith::Game& game);
 void reset_ninja_chess();
+
+void knots(raith::Game& game);
+void reset_knots();
