@@ -1,4 +1,6 @@
 // Reuse the accepted, unmodified RAITH hardware backend.
+#include <Arduino.h>
+#include <Wire.h> // Explicit framework dependency for PlatformIO LDF.
 #include "raith/src/crowpanel.cpp"
 
 void setup(){
