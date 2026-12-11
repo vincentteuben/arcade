@@ -2,8 +2,11 @@ Import("env")
 import os
 import subprocess
 
-revision = "cf14e68f115d8d3f5ddd5e6767cfb7ee6c3490ca"
-root = os.path.join(env.subst("$PROJECT_DIR"), ".pio", "arcade-deps")
+crowpanel = env.subst("$PIOENV") == "crowpanel"
+revision = ("363ba67931a6d73a2fa74a786148957aefe8af32" if crowpanel else
+            "cf14e68f115d8d3f5ddd5e6767cfb7ee6c3490ca")
+root = os.path.join(env.subst("$PROJECT_DIR"), ".pio",
+                    "arcade-crowpanel-deps" if crowpanel else "arcade-deps")
 raith = os.path.join(root, "raith")
 if not os.path.isdir(os.path.join(raith, ".git")):
     os.makedirs(root, exist_ok=True)
@@ -36,3 +39,17 @@ if env.subst("$PIOENV") == "linux":
     env.Append(CPPPATH=[os.path.join(atum, "include")])
     subprocess.check_call([sys.executable, os.path.join(raith, "kernel", "build_native.py"),
                            os.path.join(env.subst("$BUILD_DIR"), "raith.img")])
+
+if crowpanel:
+    # Run the accepted upstream Xtensa image builder unchanged. Its PROJECT_DIR
+    # identifies the RAITH kernel source checkout, not the Arcade application.
+    # Preserve the real Arcade build directory and restore SCons variables.
+    old_project = env["PROJECT_DIR"]
+    old_build = env["BUILD_DIR"]
+    build = os.path.abspath(env.subst("$BUILD_DIR"))
+    try:
+        env.Replace(PROJECT_DIR=raith, BUILD_DIR=build)
+        env.SConscript(os.path.join(raith, "scripts", "crowpanel_raith.py"),
+                       exports={"env": env})
+    finally:
+        env.Replace(PROJECT_DIR=old_project, BUILD_DIR=old_build)

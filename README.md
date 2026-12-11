@@ -91,3 +91,24 @@ Original ninja-themed chess using the same RAITH rectangle and text primitives o
 ### KNOTS — Marielle edition
 
 Original geometric rope puzzle inspired by a photo, not a port of an existing game. Deterministic solvable levels scramble disjoint pairs using legal moves; locked pins remain fixed. Crossing detection includes overlapping and touching segments. Warm wood-and-rope graphics use RAITH primitives only. No timer, purchases, ads, external assets or runtime changes.
+
+## CrowPanel ESP32-S3 (800×480 multitouch)
+
+```sh
+pio run -e crowpanel -t upload
+pio device monitor -e crowpanel
+```
+
+This target uses the physically accepted RAITH backend at
+[363ba67](https://github.com/vincentteuben/raith/commit/363ba67931a6d73a2fa74a786148957aefe8af32)
+([accepted/crowpanel-touch](https://github.com/vincentteuben/raith/tree/accepted/crowpanel-touch)),
+including the corrected GT911 coordinate mapping, 10 MHz RGB565 scanout
+and the pinned ESP32-S3 ATUM backend. The upstream Xtensa kernel builder
+runs unchanged; the same Arcade launcher and all ten games are compiled
+as the application callback. No game code or launcher changes. Other
+targets keep their existing dependency pins. No touch crosshair overlay
+in Arcade. Actual gameplay performance and responsiveness need physical
+acceptance, especially for the more expensive vector and voxel games.
+CI checks compilation and the existing infrastructure test, not gameplay.
+For manual acceptance: open Hello World, return to the menu, open KNOTS
+(Marielle edition), drag a rope pin, and return using Back.
