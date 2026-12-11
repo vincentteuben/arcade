@@ -19,3 +19,20 @@ env.Append(CPPPATH=[root, os.path.join(raith, "include")])
 # Reuse the pinned engine's own dependency setup, with this project's build cache.
 for name in ("contracts.py", "game_deps.py"):
     env.SConscript(os.path.join(raith, "scripts", name), exports={"env": env})
+
+if env.subst("$PIOENV") == "linux":
+    import sys
+    atum = os.path.join(root, "atum")
+    atum_revision = "d2ada88328e58b2dc6575d9a066e4eb950cc0cc9"
+    if not os.path.isdir(os.path.join(atum, ".git")):
+        subprocess.check_call(["git", "clone", "https://github.com/vincentteuben/atum.git", atum])
+    try:
+        subprocess.check_call(["git", "-C", atum, "cat-file", "-e", atum_revision + "^{commit}"],
+                              stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    except subprocess.CalledProcessError:
+        subprocess.check_call(["git", "-C", atum, "fetch", "origin", atum_revision])
+    if subprocess.check_output(["git", "-C", atum, "rev-parse", "HEAD"], text=True).strip() != atum_revision:
+        subprocess.check_call(["git", "-C", atum, "checkout", "--detach", atum_revision])
+    env.Append(CPPPATH=[os.path.join(atum, "include")])
+    subprocess.check_call([sys.executable, os.path.join(raith, "kernel", "build_native.py"),
+                           os.path.join(env.subst("$BUILD_DIR"), "raith.img")])

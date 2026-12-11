@@ -1,0 +1,51 @@
+name: ATUM Arcade web
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: arcade-web
+  cancel-in-progress: true
+jobs:
+  wasm:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: sudo apt-get update && sudo apt-get install -y clang lld
+      - name: Install pinned Emscripten
+        run: |
+          git clone --depth 1 --branch 3.1.64 https://github.com/emscripten-core/emsdk.git "$RUNNER_TEMP/emsdk"
+          "$RUNNER_TEMP/emsdk/emsdk" install 3.1.64
+          "$RUNNER_TEMP/emsdk/emsdk" activate 3.1.64
+      - run: |
+          source "$RUNNER_TEMP/emsdk/emsdk_env.sh"
+          bash web/build.sh
+      - run: |
+          npm install --prefix "$RUNNER_TEMP/idb-test" --no-audit --no-fund fake-indexeddb@6.0.0
+          node web/test.mjs build-atum-web "$RUNNER_TEMP/idb-test/node_modules/fake-indexeddb/build/esm/index.js"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ATUM-RAITH-ARCADE-web
+          path: build-atum-web/dist/
+      - name: Publish only tested distribution
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          pub="$RUNNER_TEMP/atum-publish"
+          if git ls-remote --exit-code --heads origin atum-dist >/dev/null; then
+            git fetch origin atum-dist
+            git worktree add --detach "$pub" FETCH_HEAD
+          else
+            git worktree add --detach "$pub" HEAD
+            git -C "$pub" switch --orphan atum-dist
+          fi
+          git -C "$pub" rm -rf --ignore-unmatch .
+          cp -a build-atum-web/dist/. "$pub/"
+          git -C "$pub" add -A
+          if ! git -C "$pub" diff --cached --quiet; then git -C "$pub" commit -m "Verified Arcade distribution from $GITHUB_SHA"; fi
+          git -C "$pub" push origin HEAD:refs/heads/atum-dist

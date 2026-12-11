@@ -24,3 +24,4 @@ jobs:
           sudo cmake --install /tmp/sdl-build
           sudo ldconfig
       - run: pio run -e linux
+      - run: SDL_VIDEODRIVER=dummy .pio/build/linux/program --frames 3

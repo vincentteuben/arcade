@@ -1,0 +1,39 @@
+name: ATUM Arcade native
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  null:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sh build.sh null
+      - run: ./build-null/arcade_null
+  windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: msys2 {0}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          update: false
+          install: >-
+            git
+            mingw-w64-ucrt-x86_64-gcc
+            mingw-w64-ucrt-x86_64-binutils
+            mingw-w64-ucrt-x86_64-cmake
+            mingw-w64-ucrt-x86_64-ninja
+            mingw-w64-ucrt-x86_64-python
+            mingw-w64-ucrt-x86_64-sdl3
+      - run: cmake -S . -B build-windows -G Ninja -DCMAKE_BUILD_TYPE=Release
+      - run: cmake --build build-windows -j2
+      - run: ./build-windows/arcade_null.exe
+      - run: python tools/package_windows.py build-windows/arcade.exe build-windows/raith.img /ucrt64/bin dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ATUM-RAITH-ARCADE-win64
+          path: dist/

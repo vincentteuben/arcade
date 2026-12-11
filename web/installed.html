@@ -1,0 +1,66 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ATUM / RAITH / ARCADE</title>
+<div style="background:#080808;color:white;border-radius:12px;padding:8px;font:14px system-ui;text-align:center">
+<canvas id="screen" width="800" height="480" style="display:none;width:100%;height:auto;max-width:800px;margin:auto;touch-action:none"></canvas>
+<button id="boot">Boot stored</button>
+<div id="repair" hidden style="padding:10px">
+<p>Install the exact Arcade package once.</p>
+<p><a id="download" href="https://raw.githubusercontent.com/vincentteuben/arcade/atum-dist/arcade.atum" download="arcade.atum" style="color:#ffdc00">Download arcade.atum</a></p>
+<label>Install package <input type="file" id="file"></label>
+</div>
+<p id="status" role="status">Ready</p></div>
+<script>
+__ATUM_BOOT__
+__CORE__
+__STORAGE__
+const manifest=__PIN__;
+const $=id=>document.getElementById(id);
+let generation=0,busy=false;
+function report(s){$("status").textContent=s}
+async function start(){
+    const runtime=await bootInstalled(indexedDB,manifest);
+    const cv=$("screen"),ctx=cv.getContext("2d",{alpha:false}),img=ctx.createImageData(W,H);
+    if(!ctx)throw Error("Canvas unavailable");
+    const id=++generation;
+    function render(){
+        runtime.frame(performance.now()/1000);
+        const p=runtime.pixels(),o=img.data;
+        for(let i=0;i<N;i++){const v=p[i*2]*256+p[i*2+1];o[i*4]=(v>>11)*255/31;o[i*4+1]=((v>>5)&63)*255/63;o[i*4+2]=(v&31)*255/31;o[i*4+3]=255}
+        ctx.putImageData(img,0,0);cv.style.display="block";
+    }
+    function pointer(ev,down){
+        const r=cv.getBoundingClientRect();
+        if(!r.width||!r.height)return;
+        runtime.pointer(ev.pointerId,Math.floor((ev.clientX-r.left)*W/r.width),Math.floor((ev.clientY-r.top)*H/r.height),down);
+        render();
+    }
+    cv.onpointerdown=ev=>{cv.setPointerCapture?.(ev.pointerId);pointer(ev,true)};
+    cv.onpointermove=ev=>{if(ev.buttons||ev.pointerType==="touch")pointer(ev,true)};
+    cv.onpointerup=ev=>pointer(ev,false);
+    cv.onpointercancel=ev=>pointer(ev,false);
+    cv.onlostpointercapture=()=>runtime.reset();
+    function tick(){
+        if(id!==generation)return;
+        try{render();requestAnimationFrame(tick)}catch(e){report("FAIL: "+e.message)}
+    }
+    render();$("repair").hidden=true;report("ATUM CRC PASS · RAITH · Arcade C++ · 800×480 RGB565");
+    requestAnimationFrame(tick);
+}
+async function action(install){
+    if(busy)return;busy=true;$("boot").disabled=true;$("file").disabled=true;
+    try{
+        report(install?"Verifying and installing package...":"Checking IndexedDB...");
+        if(install){
+            const file=$("file").files[0];
+            if(!file)throw Error("No package selected");
+            await installPackage(indexedDB,manifest,new Uint8Array(await file.arrayBuffer()));
+        }
+        await start();
+    }catch(e){$("repair").hidden=false;report("FAIL · "+e.message)}
+    finally{busy=false;$("boot").disabled=false;$("file").disabled=false}
+}
+$("boot").onclick=()=>action(false);
+$("file").onchange=()=>action(true);
+if(typeof location!=="undefined"&&["localhost","127.0.0.1"].includes(location.hostname))$("download").href="arcade.atum";
+action(false);
+</script>

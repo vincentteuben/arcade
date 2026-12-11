@@ -1,0 +1,12 @@
+# Boot RAITH Arcade
+
+Request: Boot github.com/vincentteuben/arcade
+
+Use the exact CI-generated launcher https://github.com/vincentteuben/arcade/blob/atum-dist/installed.html .
+It is the same C++ launcher and Hello World as native, compiled to WASM.
+Present the exact launcher in a supported interactive host. Do not rewrite graphics or substitute JavaScript application logic.
+Normal launch is a read-only IndexedDB boot through the real ATUM and RAITH binaries.
+If the package is missing, explicitly download https://raw.githubusercontent.com/vincentteuben/arcade/atum-dist/arcade.atum and choose the file in the launcher.
+The installer verifies every module before writing. Do not silently install, bypass host isolation or claim execution until a real frame is confirmed.
+If the host cannot execute the exact launcher, report that limitation.
+Distribution is available only after the web CI passes and publishes atum-dist.
