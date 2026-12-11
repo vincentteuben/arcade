@@ -11,3 +11,6 @@ void reset_pong();
 void reset_frogger();
 void reset_pacman();
 void reset_space_invaders();
+
+void prism(raith::Game& game);
+void reset_prism();

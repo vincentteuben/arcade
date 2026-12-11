@@ -22,8 +22,9 @@ Click or touch a game, then **Back** to return to the launcher. Close the window
 | Frogger | Hold or tap the four direction buttons; guide five frogs home |
 | Pac-Man | Tap a direction to steer; collect pellets and avoid ghosts |
 | Space Invaders | LEFT/RIGHT and FIRE, or drag along the bottom of the field to move and fire |
+| PRISM (2026) | Tap tiles to rotate clockwise; connect every node to the amber source and align every link. HINT rotates one tile toward a solution; RESET retries; NEXT unlocks a new procedural sector. |
 
-The games are deliberately small, original C++ toy implementations inspired by arcade classics, with simple graphics and rules. They advance per rendered frame. Each entry starts a fresh game. Game acceptance is manual; existing infrastructure smoke tests remain.
+The games are original C++ toy implementations. The retro titles are inspired by arcade classics; PRISM is a modern, procedurally generated light-network puzzle with animated neon graphics. They advance per rendered frame. Each entry starts a fresh game. Game acceptance is manual; existing infrastructure smoke tests remain.
 The first build fetches the pinned RAITH revision and its dependencies automatically.
 
 ## Develop a game
@@ -48,13 +49,13 @@ The launcher reserves a small Back button at the bottom of the screen and suppli
 `scripts/raith.py` pins RAITH to `cf14e68f115d8d3f5ddd5e6767cfb7ee6c3490ca`, the native Hello World revision.
 The build reuses the pinned RAITH game facade and dependency scripts without modifying RAITH. The native host boots the independent RAITH kernel through pinned ATUM (d2ada88328e58b2dc6575d9a066e4eb950cc0cc9); the game remains a C++ caller callback. On web the same C++ application is a separately compiled WASM module. The presenter crops the 800x480 logical framebuffer from the existing 1280x720 RAITH kernel without drawing graphics.
 
-## Five ATUM targets
+## Four required ATUM targets + Windows bonus
 
 | Target | Start |
 | --- | --- |
 | NULL | `sh build.sh null` (CMake, headless framebuffer and navigation acceptance) |
 | Ubuntu | `pio run -e linux`, then `.pio/build/linux/program` |
-| Windows | Extract the ATUM-RAITH-ARCADE-win64 CI artifact and run START-ARCADE.cmd; or `sh build.sh windows` in UCRT64 with CMake, Ninja, SDL3 and Python |
+| Windows (optional) | Extract the ATUM-RAITH-ARCADE-win64 CI artifact and run START-ARCADE.cmd; or `sh build.sh windows` in UCRT64 with CMake, Ninja, SDL3 and Python |
 | iPad | In a-Shell: `sh build.sh ipad`, open http://localhost:8080 and explicitly install arcade.atum once |
 | LLM | `Boot github.com/vincentteuben/arcade` (see [llms.txt](llms.txt)) |
 
