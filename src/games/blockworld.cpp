@@ -156,7 +156,7 @@ Color sky(Vec d){
         float a=s.x+d.x*(18.f/d.z),b=s.y+d.y*(18.f/d.z);
         int x=floori(a/4),y=floori(b/4);
         if(hash(x,y,11)%9<2)c=blend(c,0xF5FAEEFFu,145);
-        if(d.x*.51f+d.y*.28f+d.z*.81f>.995f)c=0xFFF2B0FFu;
+        if(d.x*.51f+d.y*.28f+d.z*.81f>.995f*std::sqrt(d.x*d.x+d.y*d.y+d.z*d.z))c=0xFFF2B0FFu;
     }return c;
 }
 void render(Game& g){
@@ -238,6 +238,12 @@ void blockworld(raith::Game& g){
         g.rect(x+10,34,38,4,shade(colors[i],155));
     }
     render(g);
-    const char* buttons[]={"LEFT","FWD","RIGHT","BACK","MINE","PLACE"};
-    for(int i=0;i<6;++i)key(g,232+i*91,85,buttons[i],pressed[i]);
+    const char* buttons[]={"LEFT","FWD","RIGHT","REV","MINE","PLACE"};
+    for(int i=0;i<6;++i){
+        int x=232+i*91;
+        g.rect(x,400,85,56,pressed[i]?green:gray);
+        g.rect(x+2,402,81,52,pressed[i]?0x205832FFu:0x10201EFFu);
+        int size=17;while(size>9&&g.text_width(buttons[i],size)>73)--size;
+        center(g,x+42,430+size/3,buttons[i],size);
+    }
 }
