@@ -24,7 +24,11 @@ vectorinc=(-I"$deps/rasta/include" -I"$deps/kehmra/include" -I"$deps/kehmra/src"
 objects=()
 for src in web/application.cpp src/launcher.cpp src/games/*.cpp "$deps/raith/src/game.cpp"; do
   obj="$out/$(basename "$src" .cpp).o"
-  em++ "${flags[@]}" "${appinc[@]}" -c "$src" -o "$obj"
+  if [[ "$src" == src/games/irie_pixels.cpp ]]; then
+    em++ "${flags[@]}" -I"$deps/rasta/include" -c "$src" -o "$obj"
+  else
+    em++ "${flags[@]}" "${appinc[@]}" -c "$src" -o "$obj"
+  fi
   objects+=("$obj")
 done
 for src in "$deps/raith/src/game_vector.cpp" "$deps/raith/src/game_kehmra.cpp" "$deps/tinyxml2/tinyxml2.cpp"; do

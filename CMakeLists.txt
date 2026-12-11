@@ -23,6 +23,8 @@ target_include_directories(vector PRIVATE ${rasta_SOURCE_DIR}/include ${kehmra_S
 file(GLOB CONFIGURE_GAMES CONFIGURE_DEPENDS src/games/*.cpp)
 add_library(arcade_app STATIC src/launcher.cpp ${CONFIGURE_GAMES} ${raith_SOURCE_DIR}/src/game.cpp)
 target_include_directories(arcade_app PUBLIC include ${raith_SOURCE_DIR}/include ${contracts_SOURCE_DIR})
+# Only this isolated translation unit sees the RASTA headers.
+set_source_files_properties(src/games/irie_pixels.cpp PROPERTIES INCLUDE_DIRECTORIES "${rasta_SOURCE_DIR}/include")
 target_link_libraries(arcade_app PUBLIC vector)
 if(WIN32)
   add_library(boot STATIC ${atum_SOURCE_DIR}/src/target/windows/bootloader.cpp)

@@ -17,3 +17,6 @@ void reset_prism();
 
 void blockworld(raith::Game& game);
 void reset_blockworld();
+
+void irie(raith::Game& game);
+void reset_irie();
