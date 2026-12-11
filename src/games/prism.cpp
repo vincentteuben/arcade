@@ -20,7 +20,7 @@ struct State {
     bool held=true,won=false;
 } s;
 
-uint32_t random(){s.rng^=s.rng<<13;s.rng^=s.rng>>17;s.rng^=s.rng<<5;return s.rng;}
+uint32_t prism_rng(){s.rng^=s.rng<<13;s.rng^=s.rng>>17;s.rng^=s.rng<<5;return s.rng;}
 int cx(int i){return bx+(i%C)*pitch+pitch/2;}
 int cy(int i){return by+(i/C)*pitch+pitch/2;}
 int adjacent(int i,int d){
@@ -59,15 +59,15 @@ void start(int level){
         int i=stack[n-1],options[4],count=0;
         for(int d=0;d<4;++d){int j=adjacent(i,d);if(j>=0&&!seen[j])options[count++]=d;}
         if(!count){--n;continue;}
-        int d=options[random()%count],j=adjacent(i,d);connect(i,d);seen[j]=true;stack[n++]=j;
+        int d=options[prism_rng()%count],j=adjacent(i,d);connect(i,d);seen[j]=true;stack[n++]=j;
     }
     for(int k=0;k<4+level%4;++k){
-        int i=random()%N,d=random()%4;
+        int i=prism_rng()%N,d=prism_rng()%4;
         if(adjacent(i,d)>=0)connect(i,d);
     }
     for(int i=0;i<N;++i){
         s.t[i].mask=s.t[i].answer;
-        if(i!=core){int turns=1+random()%3;while(turns--)s.t[i].mask=rotate(s.t[i].mask);}
+        if(i!=core){int turns=1+prism_rng()%3;while(turns--)s.t[i].mask=rotate(s.t[i].mask);}
     }
     evaluate();
     if(s.won){for(int i=0;i<N;++i)if(i!=core&&rotate(s.t[i].mask)!=s.t[i].mask){s.t[i].mask=rotate(s.t[i].mask);break;}evaluate();}
@@ -109,9 +109,9 @@ void beam(Game& g,int x,int y,int a,int b,int radius,Color color){
 }
 void burst(int x,int y,int count,Color color){
     for(int i=0;i<count;++i){
-        auto& p=s.fx[s.fxCursor++%96];float a=float(random()%360)*pi/180.f;
-        float speed=0.8f+float(random()%36)/10.f;
-        p={float(x),float(y),std::cos(a)*speed,std::sin(a)*speed,24+int(random()%28),color};
+        auto& p=s.fx[s.fxCursor++%96];float a=float(prism_rng()%360)*pi/180.f;
+        float speed=0.8f+float(prism_rng()%36)/10.f;
+        p={float(x),float(y),std::cos(a)*speed,std::sin(a)*speed,24+int(prism_rng()%28),color};
     }
 }
 void turn(int i){
@@ -240,7 +240,7 @@ void prism(raith::Game& g){
         }
     }
     s.held=count!=0;
-    if(s.won&&++s.winAge%18==0&&s.winAge<240){int i=random()%N;burst(cx(i),cy(i),12,s.winAge%36?aqua:violet);}
+    if(s.won&&++s.winAge%18==0&&s.winAge<240){int i=prism_rng()%N;burst(cx(i),cy(i),12,s.winAge%36?aqua:violet);}
     background(g);
     fit(g,34,40,"P R I S M",38,365,aqua);
     fit(g,435,25,"2026  /  LIGHT NETWORK",16,340,violet);
