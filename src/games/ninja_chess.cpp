@@ -1,5 +1,6 @@
 #include "common.h"
 #include "ninja_chess_rules.h"
+#include <initializer_list>
 
 namespace {
 using namespace arcade_game;
