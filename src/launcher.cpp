@@ -26,12 +26,13 @@ constexpr Entry games[] = {
     {"FROGGER", frogger, reset_frogger},
     {"PAC-MAN", pacman, reset_pacman},
     {"SPACE INVADERS", space_invaders, reset_space_invaders},
-    {"PRISM", prism, reset_prism}
+    {"PRISM", prism, reset_prism},
+    {"BLOCKWORLD", blockworld, reset_blockworld}
 };
 constexpr int game_count = sizeof(games)/sizeof(games[0]);
 Rect tile(int index) {
     if(index==0) return {100,194,600,48};
-    if(index==5) return {100,390,600,62};
+    if(index>=5) return {100+(index-5)*306,390,294,62};
     return {100+((index-1)%2)*306,250+((index-1)/2)*60,294,52};
 }
 
@@ -49,20 +50,26 @@ void menu(raith::Game& g) {
     g.clear(raith::Black);
     centered(g,83,"RAITH",64,red);
     centered(g,145,"ARCADE",40,yellow);
-    for(int i=0;i<game_count-1;++i) button(g,tile(i),games[i].title,26);
+    for(int i=0;i<5;++i) button(g,tile(i),games[i].title,26);
     g.rect(100,370,200,4,red);
     g.rect(300,370,200,4,yellow);
     g.rect(500,370,200,4,green);
-    const Rect p=tile(game_count-1);
-    g.rect(p.x,p.y,p.w,p.h,0x483A80FFu);
-    for(int j=2;j<p.h-2;++j) {
-        const unsigned k=unsigned(j*20/p.h);
-        g.rect(p.x+2,p.y+j,p.w-4,1,((16+k)<<24)|((18+k)<<16)|((36+2*k)<<8)|255u);
+    for(int i=5;i<game_count;++i) {
+        const Rect p=tile(i);
+        const Color accent=i==5?0x9CFFF5FFu:0xA9EF83FFu;
+        g.rect(p.x,p.y,p.w,p.h,i==5?0x483A80FFu:0x476547FFu);
+        for(int j=2;j<p.h-2;++j) {
+            const unsigned k=unsigned(j*20/p.h);
+            const Color shade=i==5?(((16+k)<<24)|((18+k)<<16)|((36+2*k)<<8)|255u):
+                (((15+k)<<24)|((29+k)<<16)|((23+k)<<8)|255u);
+            g.rect(p.x+2,p.y+j,p.w-4,1,shade);
+        }
+        g.rect(p.x+2,p.y+2,3,p.h-4,accent);
+        float size=26;while(size>12&&g.text_width(games[i].title,size)>p.w-24)size-=1;
+        g.text(p.x+(p.w-g.text_width(games[i].title,size))/2,p.y+29,games[i].title,size,accent);
+        const char* sub=i==5?"LIGHT NETWORK":"3D VOXEL SANDBOX";
+        g.text(p.x+(p.w-g.text_width(sub,13))/2,p.y+49,sub,13,0xE2E9FFFFu);
     }
-    g.rect(p.x+2,p.y+2,3,p.h-4,0x70FFF0FFu);
-    g.text(p.x+24,p.y+40,"PRISM",31,0x9CFFF5FFu);
-    g.text(p.x+245,p.y+24,"NEW  /  2026",14,0xAE9CFFFFu);
-    g.text(p.x+245,p.y+46,"LIGHT NETWORK",17,0xE2E9FFFFu);
 }
 }
 

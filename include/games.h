@@ -14,3 +14,6 @@ void reset_space_invaders();
 
 void prism(raith::Game& game);
 void reset_prism();
+
+void blockworld(raith::Game& game);
+void reset_blockworld();

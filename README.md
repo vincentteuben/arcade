@@ -22,6 +22,7 @@ Click or touch a game, then **Back** to return to the launcher. Close the window
 | Frogger | Hold or tap the four direction buttons; guide five frogs home |
 | Pac-Man | Tap a direction to steer; collect pellets and avoid ghosts |
 | Space Invaders | LEFT/RIGHT and FIRE, or drag along the bottom of the field to move and fire |
+| Blockworld (2026) | First-person voxel sandbox. Drag the view to look; LEFT/FWD/RIGHT/BACK move; select a material at the top; MINE/PLACE edit the block under the crosshair. The world resets when reopened. |
 | PRISM (2026) | Tap tiles to rotate clockwise; connect every node to the amber source and align every link. HINT rotates one tile toward a solution; RESET retries; NEXT unlocks a new procedural sector. |
 
 The games are original C++ toy implementations. The retro titles are inspired by arcade classics; PRISM is a modern, procedurally generated light-network puzzle with animated neon graphics. They advance per rendered frame. Each entry starts a fresh game. Game acceptance is manual; existing infrastructure smoke tests remain.
@@ -71,3 +72,7 @@ pio test -e test_arcade
 
 The test renders the actual launcher and Hello World using RAITH, checks framebuffer pixels,
 simulates touch navigation in both directions and checks that a held touch cannot reopen or close a screen repeatedly.
+
+### Blockworld provenance
+
+Blockworld is a new, original Minecraft-inspired sandbox, not a port of Minecraft or the old PocketOS application. The current PocketOS RC1 archive and available historical source paths were inspected; the original Minecraft app was not located. Blockworld uses a compact procedural voxel world and ray traversal, with RAITH rectangle and text primitives for presentation. No external graphics or engine changes.
