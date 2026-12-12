@@ -33,8 +33,9 @@ function draw(){
     return hash(e.pixels());
 }
 const menu=draw();
-assert.notEqual(e.pixels()[(194*800+100)*2]+e.pixels()[(194*800+100)*2+1],0);
-e.pointer(0,400,230,true);
+assert.notEqual(e.pixels()[(116*800+24)*2]+e.pixels()[(116*800+24)*2+1],0);
+assert.equal(draw(),menu);
+e.pointer(0,96,190,true);
 const hello=draw();assert.notEqual(hello,menu);
 let white=0;
 for(let y=180;y<280;y++)for(let x=90;x<700;x++){

@@ -18,10 +18,13 @@ static void navigation() {
     launcher.frame(game);
     TEST_ASSERT_FALSE(launcher.in_game());
     const auto menu=checksum();
-    TEST_ASSERT_NOT_EQUAL(0,display.get_pixel(100,194));
-    TEST_ASSERT_NOT_EQUAL(0,display.get_pixel(120,370));
+    TEST_ASSERT_NOT_EQUAL(0,display.get_pixel(24,116));
+    TEST_ASSERT_NOT_EQUAL(0,display.get_pixel(24,280));
 
-    touch.update(0,400,230,true);
+    launcher.frame(game);
+    TEST_ASSERT_EQUAL_UINT32(menu,checksum());
+
+    touch.update(0,96,190,true);
     launcher.frame(game);
     TEST_ASSERT_TRUE(launcher.in_game());
     TEST_ASSERT_NOT_EQUAL(menu,checksum());
@@ -46,12 +49,12 @@ static void navigation() {
     TEST_ASSERT_EQUAL_UINT32(menu,checksum());
 
     // Holding Back and moving onto a game does not reopen it.
-    touch.update(0,400,230,true);
+    touch.update(0,96,190,true);
     launcher.frame(game);
     TEST_ASSERT_FALSE(launcher.in_game());
-    touch.update(0,400,230,false);
+    touch.update(0,96,190,false);
     launcher.frame(game);
-    touch.update(0,400,230,true);
+    touch.update(0,96,190,true);
     launcher.frame(game);
     TEST_ASSERT_TRUE(launcher.in_game());
     TEST_ASSERT_EQUAL_UINT32(hello,checksum());

@@ -59,7 +59,7 @@ int32_t render(void* user,uint16_t* dst,uint32_t w,uint32_t h){
 #ifndef ARCADE_SDL
     if(a.frames==6)return 0;
     switch(a.frames){
-        case 1:a.touch.update(0,400,230,true);break;
+        case 1:a.touch.update(0,96,190,true);break;
         case 2:a.touch.update(0,100,420,true);break;
         case 3:a.touch.update(0,100,420,false);break;
         case 4:a.touch.update(0,100,420,true);break;
@@ -91,7 +91,7 @@ int32_t present(void* user,const uint8_t* src,uint32_t w,uint32_t h){
 #ifndef ARCADE_SDL
     uint64_t hash=14695981039346656037ull;
     for(int i=0;i<N*2;++i)hash=(hash^src[i])*1099511628211ull;
-    if(a.frames==0){a.menu=hash;if(!a.display.get_pixel(100,194))return -2;}
+    if(a.frames==0){a.menu=hash;if(!a.display.get_pixel(24,116))return -2;}
     else if(a.frames==1){
         a.hello=hash;
         unsigned white=0;

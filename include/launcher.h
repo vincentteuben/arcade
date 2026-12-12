@@ -9,5 +9,6 @@ public:
 private:
     int selected_ = -1;
     bool held_ = false;
+    bool menu_dirty_ = true;
 };
 }
