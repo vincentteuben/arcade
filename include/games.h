@@ -26,3 +26,6 @@ void reset_ninja_chess();
 
 void knots(raith::Game& game);
 void reset_knots();
+
+void doekie_test_park(raith::Game& game);
+void reset_doekie();

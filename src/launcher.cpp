@@ -34,12 +34,13 @@ constexpr Entry games[] = {
     {"BLOCKWORLD", "", "SANDBOX", 0x9FE378FFu, blockworld, reset_blockworld},
     {"IRIE", "", "PIXEL SURF", 0xFFD05AFFu, irie, reset_irie},
     {"NINJA", "CHESS", "TIMO EDITION", 0xFF9B64FFu, ninja_chess, reset_ninja_chess},
-    {"KNOTS", "", "MARIELLE", 0xF5C78AFFu, knots, reset_knots}
+    {"KNOTS", "", "MARIELLE", 0xF5C78AFFu, knots, reset_knots},
+    {"DOEKIE", "TEST PARK", "TIMO EDITION", 0xFFD04CFFu, doekie_test_park, reset_doekie}
 };
 constexpr int game_count = sizeof(games)/sizeof(games[0]);
-static_assert(game_count == 10, "Update the arcade grid and artwork when adding games");
+static_assert(game_count == 11, "Update the arcade grid and artwork when adding games");
 Rect tile(int index) {
-    return {24+(index%5)*152,116+(index/5)*164,144,152};
+    return {24+(index%6)*126,116+(index/6)*164,122,152};
 }
 
 // Small fixed 5x7 font: no vector rasterizer, allocation or antialiasing.
@@ -103,7 +104,8 @@ constexpr const char* art[][8] = {
     {"....AAAA....","..AAAAAAAA..","AAAAAAAAAAAA","BBAAAAAACCCC","BBBBBBCCCCCC","BBBBBBCCCCCC","BBBBBBCCCCCC","..BBBBCCCC.."},
     {"........AA..",".......AAAA.","..B....AAAA.","..BB....AA..",".BBBB.......","CCCCBBBBB...","CCCCCCCCCCCC","..CCCCCCCC.."},
     {"...AAAAAA...","..AAAAAAAA..","..ABBBBBAA..","..ACCCCAAA..","...AAAAAA...","....AAAA....","...AAAAAA...","..AAAAAAAA.."},
-    {"..AAAA......",".AA..AA.....","AA....AA....","AA....AA....",".AA..AABBBB.","..AAAAB...BB","......B...BB",".......BBBB."}
+    {"..AAAA......",".AA..AA.....","AA....AA....","AA....AA....",".AA..AABBBB.","..AAAAB...BB","......B...BB",".......BBBB."},
+    {"..BB....BB..","..BB....BB..","...BBBBBB...","..BBCBBCBB..","...BBBBBB...","..AAAAAA....","..AAAAAAA...","...C...C...."}
 };
 static_assert(sizeof(art)/sizeof(art[0]) == game_count, "One cover per game");
 void cover(raith::Game& g, Rect r, int index) {
@@ -135,7 +137,7 @@ void menu(raith::Game& g) {
     g.rect(44,18,8,28,green);
     label(g,64,18,"RAITH ARCADE",4,ink);
     label(g,24,62,"SELECT A GAME",2,muted);
-    label(g,630,62,"10 GAMES",2,muted);
+    label(g,630,62,"11 GAMES",2,muted);
     g.rect(24,94,752,2,0x34445AFFu);
     for(int i=0;i<game_count;++i) {
         const Rect r=tile(i);

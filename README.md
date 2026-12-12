@@ -26,6 +26,7 @@ Click or touch a game, then **Back** to return to the launcher. Close the window
 | IRIE | Pure RASTA pixel surf: drag in the playfield or hold LEFT/RIGHT, catch green leaf tokens and dodge coconuts. Keep the combo alive; tap AGAIN after a wipeout. |
 | Blockworld (2026) | First-person voxel sandbox. Drag the view to look; LEFT/FWD/RIGHT/REV move; select a material at the top; MINE/PLACE edit the block under the crosshair. The world resets when reopened. |
 | KNOTS | Marielle edition: drag a colored rope pin to a vacant socket (or tap a pin then a socket). Untangle every rope, use HINT for a reversible step toward a solution, RESET to retry, NEXT for a new level. |
+| Doekie Test Park | Pick a rail icon, tap one of eight track columns, then press the green play triangle. Doekie alone rides. Fix failed tracks and retry. The brick icon toggles free build; the next icon advances after a successful puzzle. |
 | PRISM (2026) | Tap tiles to rotate clockwise; connect every node to the amber source and align every link. HINT rotates one tile toward a solution; RESET retries; NEXT unlocks a new procedural sector. |
 
 The games are original C++ toy implementations. The retro titles are inspired by arcade classics; PRISM is a modern, procedurally generated light-network puzzle with animated neon graphics. They advance per rendered frame. Each entry starts a fresh game. Game acceptance is manual; existing infrastructure smoke tests remain.
@@ -104,7 +105,7 @@ This target uses the physically accepted RAITH backend at
 ([accepted/crowpanel-touch](https://github.com/vincentteuben/raith/tree/accepted/crowpanel-touch)),
 including the corrected GT911 coordinate mapping, 10 MHz RGB565 scanout
 and the pinned ESP32-S3 ATUM backend. The upstream Xtensa kernel builder
-runs unchanged; the same Arcade launcher and all ten games are compiled
+runs unchanged; the same Arcade launcher and all eleven games are compiled
 as the application callback. No game code or launcher changes. Other
 targets keep their existing dependency pins. No touch crosshair overlay
 in Arcade. Actual gameplay performance and responsiveness need physical
@@ -112,3 +113,7 @@ acceptance, especially for the more expensive vector and voxel games.
 CI checks compilation and the existing infrastructure test, not gameplay.
 For manual acceptance: open Hello World, return to the menu, open KNOTS
 (Marielle edition), drag a rope pin, and return using Back.
+
+### Doekie Test Park — Timo edition
+
+Original 2D toy coaster builder. Four editable starter puzzles, unlimited free construction, six rail types plus erase, visual feedback and a loop piece unlocked after the first successful puzzle (always available in free build). Doekie is an indestructible cloth mascot; failures are gentle cartoon tumbles, not injuries. Timo never rides. Toy speed and height rules are deliberately simplified, not a real coaster simulation. Uses only RAITH rectangles and limited text; idle build screens are retained. The ride advances per rendered frame. No private photos, paid content, network, external assets or runtime changes. Progress is session-only and resets when reopening the game. Manual device acceptance remains required.
